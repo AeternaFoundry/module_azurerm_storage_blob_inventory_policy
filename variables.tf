@@ -57,6 +57,38 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.storage_blob_inventory_policies : (
+        alltrue([for item in v.rules : ((can(regex("^\\$root$|^\\$web$|^[0-9a-z-]+$", item.storage_container_name))) && (length(item.storage_container_name) >= 3 && length(item.storage_container_name) <= 63) && (!can(regex("^-", item.storage_container_name))))])
+      )
+    ])
+    error_message = "all of: only lowercase alphanumeric characters and hyphens allowed; must be between 3 and 63 characters; cannot begin with a hyphen"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.storage_blob_inventory_policies : (
+        alltrue([for item in v.rules : (contains(["Csv", "Parquet"], item.format))])
+      )
+    ])
+    error_message = "must be one of: Csv, Parquet"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.storage_blob_inventory_policies : (
+        alltrue([for item in v.rules : (contains(["Daily", "Weekly"], item.schedule))])
+      )
+    ])
+    error_message = "must be one of: Daily, Weekly"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.storage_blob_inventory_policies : (
+        alltrue([for item in v.rules : (contains(["Blob", "Container"], item.scope))])
+      )
+    ])
+    error_message = "must be one of: Blob, Container"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.storage_blob_inventory_policies : (
         alltrue([for item in v.rules : (alltrue([for x in item.schema_fields : length(x) > 0]))])
       )
     ])
@@ -86,6 +118,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
