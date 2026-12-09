@@ -17,6 +17,12 @@ Required:
         - schema_fields (required)
         - scope (required)
         - storage_container_name (required)
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -36,6 +42,12 @@ EOT
       schema_fields          = list(string)
       scope                  = string
       storage_container_name = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

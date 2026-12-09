@@ -25,5 +25,15 @@ resource "azurerm_storage_blob_inventory_policy" "storage_blob_inventory_policie
       storage_container_name = rules.value.storage_container_name
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
