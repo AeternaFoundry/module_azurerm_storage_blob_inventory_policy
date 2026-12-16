@@ -80,7 +80,7 @@ EOT
         alltrue([for item in v.rules : (contains(["Csv", "Parquet"], item.format))])
       )
     ])
-    error_message = "must be one of: Csv, Parquet"
+    error_message = "must be one of: \"Csv\", \"Parquet\""
   }
   validation {
     condition = alltrue([
@@ -88,7 +88,7 @@ EOT
         alltrue([for item in v.rules : (contains(["Daily", "Weekly"], item.schedule))])
       )
     ])
-    error_message = "must be one of: Daily, Weekly"
+    error_message = "must be one of: \"Daily\", \"Weekly\""
   }
   validation {
     condition = alltrue([
@@ -96,7 +96,7 @@ EOT
         alltrue([for item in v.rules : (contains(["Blob", "Container"], item.scope))])
       )
     ])
-    error_message = "must be one of: Blob, Container"
+    error_message = "must be one of: \"Blob\", \"Container\""
   }
   validation {
     condition = alltrue([
@@ -112,7 +112,7 @@ EOT
         alltrue([for item in v.rules : (item.filter == null || (alltrue([for x in item.filter.blob_types : contains(["blockBlob", "appendBlob", "pageBlob"], x)])))])
       )
     ])
-    error_message = "must be one of: blockBlob, appendBlob, pageBlob"
+    error_message = "must be one of: \"blockBlob\", \"appendBlob\", \"pageBlob\""
   }
   validation {
     condition = alltrue([
